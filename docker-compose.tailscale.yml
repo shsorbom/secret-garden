@@ -1,0 +1,17 @@
+services:
+  tailscale-mumble:
+    image: tailscale/tailscale:stable
+    container_name: tailscale-mumble
+    hostname: mumble-bot
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    volumes:
+      - mumble-server_ts_state:/var/lib/tailscale
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY}
+      - TS_STATE_DIR=/var/lib/tailscale
+    restart: unless-stopped
+
+volumes:
+  mumble-server_ts_state:

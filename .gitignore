@@ -1,0 +1,50 @@
+
+---
+
+## `.gitignore` (final, corrected, drop-in)
+
+```gitignore
+# =========================
+# Docker / Compose
+# =========================
+*.log
+docker-compose.override.yml
+
+# =========================
+# Secrets & first-run generated config
+# =========================
+.env
+*.key
+*.pem
+*.crt
+.tailscale_authkey.sha256
+
+# =========================
+# Project-generated (setup.sh) state
+# =========================
+botamusique/
+config/
+
+# =========================
+# Runtime / data directories
+# =========================
+music/
+cache/
+data/
+downloads/
+
+# =========================
+# Tailscale runtime state
+# =========================
+tailscale/
+tailscale-state/
+
+# =========================
+# OS / editor junk
+# =========================
+.DS_Store
+*.swp
+*.bak
+.vscode/
+.idea/
+*.code-workspace

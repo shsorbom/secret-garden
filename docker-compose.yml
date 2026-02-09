@@ -1,0 +1,38 @@
+services:
+  tailscale-mumble:
+    image: tailscale/tailscale:stable
+    container_name: tailscale-mumble
+    hostname: mumble-bot
+    env_file:
+      - .env
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY}
+      - TS_STATE_DIR=/var/lib/tailscale
+    volumes:
+      - tailscale-state:/var/lib/tailscale
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    restart: unless-stopped
+
+  mumble:
+    image: mumblevoip/mumble-server:latest
+    network_mode: service:tailscale-mumble
+    depends_on:
+      - tailscale-mumble
+    environment:
+      - MUMBLE_SUPERUSER_PASSWORD=${MUMBLE_SUPERUSER_PASSWORD}
+    restart: unless-stopped
+
+  botamusique:
+    image: azlux/botamusique:latest
+    network_mode: service:tailscale-mumble
+    depends_on:
+      - mumble
+    volumes:
+      - ./botamusique:/config
+    restart: unless-stopped
+
+volumes:
+  tailscale-state:
